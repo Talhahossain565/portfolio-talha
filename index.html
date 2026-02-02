@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talha Hossain | Graphic Designer Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #2C3E50;
+            --accent: #E67E22; /* A creative orange accent */
+            --bg-light: #F9F9F9;
+            --bg-white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-weight: 700; color: var(--primary); }
+        h1 { font-size: 3.5rem; line-height: 1.2; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 1.5rem; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            border: 2px solid var(--accent);
+        }
+        .btn-primary:hover { background-color: #d35400; border-color: #d35400; }
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-weight: 500; font-size: 1rem; }
+        nav a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            /* Using a gradient overlay on your image */
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.6)), url('DSC_0038.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+        .hero-content h1 { color: white; margin-bottom: 20px; }
+        .hero-content p { color: #ddd; font-size: 1.5rem; max-width: 600px; margin: 0 auto 30px; }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--bg-white);
+        }
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 20px 20px 0px var(--accent);
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills {
+            padding: 100px 10%;
+            text-align: center;
+        }
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .skill-card {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill-card i { color: var(--accent); font-size: 1.5rem; }
+
+        /* --- EXPERIENCE / PROCESS --- */
+        .experience {
+            padding: 100px 10%;
+            background: var(--bg-white);
+        }
+        .timeline-item {
+            border-left: 3px solid var(--accent);
+            padding-left: 30px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        .role { font-weight: bold; font-size: 1.2rem; }
+        .company { color: var(--accent); font-weight: 600; }
+        .date { font-size: 0.9rem; color: #888; margin-bottom: 10px; display: block; }
+
+        /* --- CONTACT --- */
+        .contact {
+            padding: 100px 10%;
+            text-align: center;
+            background: #222;
+            color: white;
+        }
+        .contact h2 { color: white; }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            font-size: 1.2rem;
+        }
+        .contact-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .contact-item i { font-size: 2rem; color: var(--accent); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .about { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for mobile example */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Talha Hossain</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="btn btn-primary">Let's Talk</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Visual Identity & <br>Digital Design</h1>
+            <p>I help brands tell their story through clean, impactful graphics.</p>
+            <div class="hero-btns">
+                <a href="#experience" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-outline" style="border-color: white; color: white;">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-text">
+            <h2>About Me</h2>
+            <p>I am a <strong>Graphic Designer</strong> and a student of Microbiology based in Rajshahi. I aim to create engaging and challenging visual experiences that foster curiosity.</p>
+            
+            <p>With a background in both science and design, I bring a unique analytical approach to creativity. I am highly effective at decision-making, evaluating practicality, and problem-solving within a team.</p>
+            
+            <a href="#contact" class="btn btn-outline" style="margin-left:0;">Download CV</a>
+        </div>
+        <div class="about-img">
+            <img src="_MG_5733.jpg" alt="Talha Hossain Portrait">
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>Tools & Expertise</h2>
+        <p>My technical toolkit for bringing ideas to life.</p>
+        
+        <div class="skills-grid">
+            <div class="skill-card"><i class="fas fa-pen-nib"></i> Adobe Illustrator</div>
+            <div class="skill-card"><i class="fas fa-camera"></i> Adobe Photoshop</div>
+            <div class="skill-card"><i class="fas fa-video"></i> Premiere Pro</div>
+            <div class="skill-card"><i class="fas fa-code"></i> HTML & CSS</div>
+            <div class="skill-card"><i class="fas fa-chart-bar"></i> IBM SPSS</div>
+            <div class="skill-card"><i class="fas fa-users"></i> Leadership</div>
+        </div>
+    </section>
+
+    <section id="experience" class="experience">
+        <h2>Experience</h2>
+        
+        <div class="timeline-item">
+            <span class="role">Remote Brand Designer</span>
+            <div class="company">Tactics Eduquest Coaching Center - Dhaka</div>
+            <span class="date">2022 - 2023</span>
+            <p>Branded a coaching center to increase engagement. Developed visual assets for digital marketing and social media.</p>
+        </div>
+
+        <div class="timeline-item">
+            <span class="role">Publication Secretary</span>
+            <div class="company">American Society of Microbiology (Rajshahi Chapter)</div>
+            <span class="date">2024 - Present</span>
+            <p>In charge of publishing scientific writing and managing visual communications for the chapter.</p>
+        </div>
+
+        <div class="timeline-item">
+            <span class="role">Head of Project Display</span>
+            <div class="company">Science Club - Dhaka Commerce College</div>
+            <span class="date">2021 - 2022</span>
+            <p>Evaluated project practicality and managed display aesthetics for club events.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Let's Work Together</h2>
+        <p>Ready to fulfill a challenging new role and leverage my design expertise.</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>talhahossain565@yahoo.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>01765 240 344</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Rajshahi, Bangladesh</span>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; background: #1a252f; color: #7f8c8d;">
+        <p>&copy; 2026 Talha Hossain. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
